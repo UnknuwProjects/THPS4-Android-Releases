@@ -91,6 +91,45 @@ game data cannot stay in sync. Rooms in the list are marked when their
 mod set differs from yours, and the panel can download the host's packs
 for you — after one restart your set matches the room's.
 
+## Using mods
+
+The port has a mod loader, and the launcher's **Mods** page manages it: packs can be switched on or off, put in priority order, imported from a `.zip`, and deleted again there. Everything below can also be done by hand with a file manager.
+
+### File mods
+
+Create a folder named `Mods` in the same folder as the game (usually `THPS4/` on the phone's storage). Inside it, mirror the game's own layout — every file sits under a `data` folder, at the same path it has inside the game:
+
+```
+THPS4/
+  Mods/
+    data/
+      textures/...        <- the game's real paths
+```
+
+A mod can also live in its own subfolder, as long as the subfolder holds a `data` folder — that is a pack. Packs load in name order, and where two mods replace the same file, the one higher in the launcher's list wins. Textures, decks, sounds, models and levels can all be replaced this way, in the game's own format. Limits: 96 MB per file, 384 MB in total, and `data/pre/qb.prx` is never taken from Mods — that file belongs to the port itself. Changes apply on the next start, and everything the loader takes is listed in `thps4.log`.
+
+### Texture packs
+
+Textures can also be swapped as plain PNGs. In the in-game panel (About page), turn on **Dump textures as PNG** and play: every texture the game shows is written to `THPS4/Textures/Dump/`, named by a hash of its picture. Edit the ones you want, put them into `Mods/Textures/` under the same file names, and restart with mods on. Your version then appears wherever that texture is used.
+
+### Character packs
+
+A pack folder with a `skater.ini` in it adds a new skater to the select screen — a clone of an existing pro (same model and tricks, so it always renders) with your own name, stance and stats:
+
+```ini
+display_name = Raka Pradana
+clone = mullen
+stance = regular
+speed = 8
+rail_balance = 7
+```
+
+Everything but the name is optional, and up to 8 packs can be installed. A pack can also carry its own `data/` files, like a retextured look for the clone.
+
+### Custom music
+
+Put songs in the `Music` folder inside `THPS4/`. Loose songs form one soundtrack; each subfolder is its own soundtrack, named after the folder. For the game's own soundtrack source the songs must be **WMA** files, and they appear in the game under **Sound Options → Soundtrack**. The launcher's **My Music** source plays the same folder directly instead — MP3, M4A/AAC, OGG, Opus, FLAC and WAV, with no conversion. Limits for the WMA source: 64 MB per song, 500 songs per album, 100 albums.
+
 ## Versions
 
 Releases here use stable semantic versioning — `MAJOR.MINOR.PATCH`

@@ -91,6 +91,45 @@ mod-nya berbeda dengan milikmu, dan panel bisa mengunduhkan paket milik
 host untukmu — setelah satu kali mulai ulang, set mod milikmu sama dengan
 room.
 
+## Memakai mod
+
+Port ini punya pemuat mod, dan halaman **Mods** di launcher yang mengaturnya: pack bisa dinyalakan atau dimatikan, diatur urutan prioritasnya, diimpor dari `.zip`, dan dihapus lagi dari sana. Semua yang di bawah ini juga bisa dilakukan manual pakai pengelola berkas.
+
+### Mod berkas
+
+Buat folder bernama `Mods` di folder yang sama dengan game (biasanya `THPS4/` di penyimpanan HP). Di dalamnya, tiru susunan game itu sendiri — setiap berkas duduk di bawah folder `data`, di jalur yang sama seperti di dalam game:
+
+```
+THPS4/
+  Mods/
+    data/
+      textures/...        <- jalur asli di dalam game
+```
+
+Mod juga bisa tinggal di subfoldernya sendiri, asal subfolder itu berisi folder `data` — itu namanya pack. Pack dimuat menurut urutan nama, dan kalau dua mod mengganti berkas yang sama, yang menang adalah yang posisinya lebih tinggi di daftar launcher. Tekstur, deck, suara, model, dan level semuanya bisa diganti dengan cara ini, dalam format asli game. Batasnya: 96 MB per berkas, 384 MB total, dan `data/pre/qb.prx` tidak pernah diambil dari Mods — berkas itu milik port-nya sendiri. Perubahan berlaku pada start berikutnya, dan semua yang dimuat pemuat tercatat di `thps4.log`.
+
+### Pack tekstur
+
+Tekstur juga bisa ditukar sebagai PNG biasa. Di panel dalam game (halaman About), nyalakan **Dump textures as PNG** lalu main: setiap tekstur yang ditampilkan game ditulis ke `THPS4/Textures/Dump/`, dinamai menurut hash gambarnya. Edit yang kamu mau, taruh ke `Mods/Textures/` dengan nama berkas yang sama, lalu start ulang dengan mod menyala. Versimu akan muncul di mana pun tekstur itu dipakai.
+
+### Pack karakter
+
+Folder pack yang berisi `skater.ini` menambahkan skater baru ke layar pilih karakter — klon dari pro yang sudah ada (model dan triknya sama, jadi selalu tampil) dengan nama, stance, dan stat versimu sendiri:
+
+```ini
+display_name = Raka Pradana
+clone = mullen
+stance = regular
+speed = 8
+rail_balance = 7
+```
+
+Selain nama, semuanya opsional, dan sampai 8 pack bisa dipasang. Pack juga bisa membawa berkas `data/` sendiri, misalnya tampilan tekstur baru untuk si klon.
+
+### Musik sendiri
+
+Taruh lagu di folder `Music` di dalam `THPS4/`. Lagu lepas membentuk satu soundtrack; tiap subfolder adalah soundtrack sendiri, dinamai menurut foldernya. Untuk sumber soundtrack bawaan game, lagunya harus berupa berkas **WMA**, dan akan muncul di game lewat **Sound Options → Soundtrack**. Sumber **My Music** di launcher memainkan folder yang sama secara langsung — MP3, M4A/AAC, OGG, Opus, FLAC, dan WAV, tanpa konversi. Batas untuk sumber WMA: 64 MB per lagu, 500 lagu per album, 100 album.
+
 ## Versi
 
 Rilis di sini memakai versi semantik yang stabil — `MAJOR.MINOR.PATCH`

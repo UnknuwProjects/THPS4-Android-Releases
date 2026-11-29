@@ -92,6 +92,45 @@ de la lista se marcan cuando su conjunto de mods difiere del tuyo, y el
 panel puede descargar los paquetes del host por ti: tras un reinicio, tu
 conjunto coincide con el de la sala.
 
+## Usar mods
+
+El port tiene un cargador de mods, y la página **Mods** del launcher lo gestiona: los packs se pueden activar o desactivar, ordenar por prioridad, importar desde un `.zip` y eliminar desde ahí. Todo lo siguiente también se puede hacer a mano con un explorador de archivos.
+
+### Mods de archivos
+
+Crea una carpeta llamada `Mods` en la misma carpeta que el juego (normalmente `THPS4/` en el almacenamiento del teléfono). Dentro, reproduce la estructura del propio juego: cada archivo va dentro de una carpeta `data`, en la misma ruta que tiene dentro del juego:
+
+```
+THPS4/
+  Mods/
+    data/
+      textures/...        <- las rutas reales del juego
+```
+
+Un mod también puede ir en su propia subcarpeta, siempre que esa subcarpeta contenga una carpeta `data`: eso es un pack. Los packs se cargan por orden de nombre, y cuando dos mods reemplazan el mismo archivo, gana el que esté más arriba en la lista del launcher. Texturas, tablas, sonidos, modelos y niveles se pueden reemplazar así, en el formato propio del juego. Límites: 96 MB por archivo, 384 MB en total, y `data/pre/qb.prx` nunca se toma de Mods: ese archivo pertenece al propio port. Los cambios se aplican en el siguiente inicio, y todo lo que carga el cargador queda registrado en `thps4.log`.
+
+### Packs de texturas
+
+Las texturas también se pueden cambiar como PNG normales. En el panel del juego (página About), activa **Dump textures as PNG** y juega: cada textura que muestra el juego se guarda en `THPS4/Textures/Dump/`, con un nombre tomado del hash de su imagen. Edita las que quieras, ponlas en `Mods/Textures/` con los mismos nombres de archivo y reinicia con los mods activados. Tu versión aparecerá donde sea que se use esa textura.
+
+### Packs de personajes
+
+Una carpeta de pack con un `skater.ini` añade un skater nuevo a la pantalla de selección: un clon de un profesional existente (mismo modelo y trucos, así que siempre se ve bien) con tu nombre, tu stance y tus estadísticas:
+
+```ini
+display_name = Raka Pradana
+clone = mullen
+stance = regular
+speed = 8
+rail_balance = 7
+```
+
+Todo menos el nombre es opcional, y se pueden instalar hasta 8 packs. Un pack también puede traer sus propios archivos `data/`, como un aspecto retexturizado para el clon.
+
+### Música personalizada
+
+Pon las canciones en la carpeta `Music` dentro de `THPS4/`. Las canciones sueltas forman una banda sonora; cada subcarpeta es una banda sonora propia, con el nombre de la carpeta. Para la fuente de banda sonora del propio juego, las canciones deben ser archivos **WMA**, y aparecen en el juego en **Sound Options → Soundtrack**. La fuente **My Music** del launcher reproduce la misma carpeta directamente: MP3, M4A/AAC, OGG, Opus, FLAC y WAV, sin conversión. Límites de la fuente WMA: 64 MB por canción, 500 canciones por álbum, 100 álbumes.
+
 ## Versiones
 
 Las versiones de aquí usan versionado semántico estable: `MAJOR.MINOR.PATCH`
