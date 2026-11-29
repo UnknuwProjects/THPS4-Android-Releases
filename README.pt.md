@@ -107,11 +107,28 @@ THPS4/
       textures/...        <- os caminhos reais do jogo
 ```
 
-Um mod também pode ficar na sua própria subpasta, desde que essa subpasta contenha uma pasta `data` — isso é um pack. Os packs carregam em ordem de nome, e quando dois mods substituem o mesmo arquivo, vence o que estiver mais alto na lista do launcher. Texturas, shapes, sons, modelos e fases podem ser substituídos assim, no formato do próprio jogo. Limites: 96 MB por arquivo, 384 MB no total, e `data/pre/qb.prx` nunca é pego da pasta Mods — esse arquivo pertence ao próprio port. As mudanças valem a partir da próxima abertura, e tudo o que o carregador pega fica registrado em `thps4.log`.
+Um mod também pode ficar na sua própria subpasta — isso é um pack. Uma subpasta conta como pack quando contém uma pasta `data`, uma pasta `Textures`, um `skater.ini` ou um `mod.ini` (veja abaixo). Os packs carregam em ordem de nome, e quando dois mods substituem o mesmo arquivo, vence o que estiver mais alto na lista do launcher. Texturas, shapes, sons, modelos e fases podem ser substituídos assim, no formato do próprio jogo. Limites: 96 MB por arquivo, 384 MB no total, arquivos vazios são ignorados, e `data/pre/qb.prx` nunca é pego da pasta Mods — esse arquivo pertence ao próprio port. As mudanças valem a partir da próxima abertura, e tudo o que o carregador pega (e ignora) fica registrado em `thps4.log`.
+
+### Descrições de pack (mod.ini)
+
+Um pack pode se descrever com um `mod.ini` na sua raiz:
+
+```ini
+Name = My Deck Pack
+Version = 1.0
+Author = Someone
+Description = Six new decks for the skateshop.
+Image = cover.png
+Url = https://example.com/mypack
+```
+
+Todas as linhas são opcionais. `Image` nomeia uma imagem do pack, e um arquivo chamado `cover`, `preview`, `logo` ou `icon` (.png/.jpg/.webp) também é encontrado sozinho — o launcher o mostra no cartão do pack.
 
 ### Packs de texturas
 
-As texturas também podem ser trocadas como PNGs comuns. No painel do jogo (página About), ligue **Dump textures as PNG** e jogue: cada textura que o jogo mostra é gravada em `THPS4/Textures/Dump/`, com um nome tirado do hash da imagem. Edite as que quiser, coloque em `Mods/Textures/` com os mesmos nomes de arquivo e reinicie com os mods ligados. A sua versão aparece onde quer que essa textura seja usada.
+As texturas também podem ser trocadas como PNGs comuns. No painel do jogo (página About), ligue **Dump textures as PNG** e jogue: cada textura que o jogo mostra é gravada em `THPS4/Textures/Dump/`, com um nome tirado do hash da imagem — `3f9a….png`, por exemplo. Edite as que quiser (qualquer tamanho serve; elas são ajustadas ao tamanho real da textura e os mipmaps são refeitos), coloque em `Mods/Textures/` com os mesmos nomes de arquivo e reinicie com os mods ligados. A sua versão aparece onde quer que essa textura seja usada — roupas dos personagens, shapes, arte das fases, menus. O hash cobre só a imagem, então a mesma imagem usada em vários lugares é substituída em todos de uma vez. A pasta `Textures` de um pack participa da mesma ordem de prioridade dos arquivos dele, acima da pasta solta `Mods/Textures/`.
+
+Duas exceções: cubemaps e texturas 3D não são trocados assim, e nas raras GPUs com suporte nativo a texturas BC/DXT uma textura comprimida mantém o original (o log avisa) — em Mali e na maioria das GPUs de celular tudo é coberto. Vale desligar o dump depois de pegar as texturas de que você precisa; o dump custa um pouco de desempenho.
 
 ### Packs de personagens
 
@@ -129,7 +146,7 @@ Tudo menos o nome é opcional, e até 8 packs podem ser instalados. Um pack tamb
 
 ### Música própria
 
-Coloque as músicas na pasta `Music` dentro de `THPS4/`. Músicas soltas formam uma trilha; cada subpasta é uma trilha própria, com o nome da pasta. Para a fonte de trilha do próprio jogo, as músicas precisam ser arquivos **WMA**, e aparecem no jogo em **Sound Options → Soundtrack**. A fonte **My Music** do launcher toca a mesma pasta diretamente: MP3, M4A/AAC, OGG, Opus, FLAC e WAV, sem conversão. Limites da fonte WMA: 64 MB por música, 500 músicas por álbum, 100 álbuns.
+Coloque as músicas na pasta `Music` dentro de `THPS4/`. Músicas soltas formam uma trilha; cada subpasta é uma trilha própria, com o nome da pasta. Para a fonte de trilha do próprio jogo, as músicas precisam ser arquivos **WMA**, e aparecem no jogo em **Sound Options → Soundtrack**. A fonte **My Music** do launcher toca a mesma pasta diretamente: MP3, M4A/AAC, OGG, Opus, FLAC e WAV, sem conversão. Limites da fonte WMA: 64 MB por música, 500 músicas por álbum, 100 álbuns. (As músicas do próprio jogo estão empacotadas dentro de `data/streams/wma/music_wma.wad`, então não são arquivos soltos que a pasta Mods possa substituir.)
 
 ## Versões
 

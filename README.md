@@ -106,11 +106,28 @@ THPS4/
       textures/...        <- the game's real paths
 ```
 
-A mod can also live in its own subfolder, as long as the subfolder holds a `data` folder — that is a pack. Packs load in name order, and where two mods replace the same file, the one higher in the launcher's list wins. Textures, decks, sounds, models and levels can all be replaced this way, in the game's own format. Limits: 96 MB per file, 384 MB in total, and `data/pre/qb.prx` is never taken from Mods — that file belongs to the port itself. Changes apply on the next start, and everything the loader takes is listed in `thps4.log`.
+A mod can also live in its own subfolder — that is a pack. A subfolder counts as a pack when it holds a `data` folder, a `Textures` folder, a `skater.ini`, or a `mod.ini` (see below). Packs load in name order, and where two mods replace the same file, the one higher in the launcher's list wins. Textures, decks, sounds, models and levels can all be replaced this way, in the game's own format. Limits: 96 MB per file, 384 MB in total, empty files are skipped, and `data/pre/qb.prx` is never taken from Mods — that file belongs to the port itself. Changes apply on the next start, and everything the loader takes (and skips) is listed in `thps4.log`.
+
+### Pack descriptions (mod.ini)
+
+A pack can describe itself with a `mod.ini` in its root:
+
+```ini
+Name = My Deck Pack
+Version = 1.0
+Author = Someone
+Description = Six new decks for the skateshop.
+Image = cover.png
+Url = https://example.com/mypack
+```
+
+Every line is optional. `Image` names a picture in the pack, and a file called `cover`, `preview`, `logo` or `icon` (.png/.jpg/.webp) is also found on its own — the launcher shows it on the pack's card.
 
 ### Texture packs
 
-Textures can also be swapped as plain PNGs. In the in-game panel (About page), turn on **Dump textures as PNG** and play: every texture the game shows is written to `THPS4/Textures/Dump/`, named by a hash of its picture. Edit the ones you want, put them into `Mods/Textures/` under the same file names, and restart with mods on. Your version then appears wherever that texture is used.
+Textures can also be swapped as plain PNGs. In the in-game panel (About page), turn on **Dump textures as PNG** and play: every texture the game shows is written to `THPS4/Textures/Dump/`, named by a hash of its picture — `3f9a….png`, for example. Edit the ones you want (any size works; they are scaled to the texture's real size, and mipmaps are regenerated), put them into `Mods/Textures/` under the same file names, and restart with mods on. Your version then appears wherever that texture is used — character clothing, decks, level art, menus. The hash covers the picture only, so the same picture used in several places is replaced everywhere at once. A pack's own `Textures` folder takes part in the same priority order as its files, above the loose `Mods/Textures/` folder.
+
+Two exceptions: cube maps and 3D textures are not swapped this way, and on the rare GPU with native BC/DXT texture support a compressed texture keeps its original (the log says so) — on Mali and most phone GPUs everything is covered. Turning the dump off again once you have the textures you need is a good idea; dumping costs a little speed.
 
 ### Character packs
 
@@ -128,7 +145,7 @@ Everything but the name is optional, and up to 8 packs can be installed. A pack 
 
 ### Custom music
 
-Put songs in the `Music` folder inside `THPS4/`. Loose songs form one soundtrack; each subfolder is its own soundtrack, named after the folder. For the game's own soundtrack source the songs must be **WMA** files, and they appear in the game under **Sound Options → Soundtrack**. The launcher's **My Music** source plays the same folder directly instead — MP3, M4A/AAC, OGG, Opus, FLAC and WAV, with no conversion. Limits for the WMA source: 64 MB per song, 500 songs per album, 100 albums.
+Put songs in the `Music` folder inside `THPS4/`. Loose songs form one soundtrack; each subfolder is its own soundtrack, named after the folder. For the game's own soundtrack source the songs must be **WMA** files, and they appear in the game under **Sound Options → Soundtrack**. The launcher's **My Music** source plays the same folder directly instead — MP3, M4A/AAC, OGG, Opus, FLAC and WAV, with no conversion. Limits for the WMA source: 64 MB per song, 500 songs per album, 100 albums. (The game's own songs are packed inside `data/streams/wma/music_wma.wad`, so they are not single files the Mods folder could replace.)
 
 ## Versions
 

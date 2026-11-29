@@ -106,11 +106,28 @@ THPS4/
       textures/...        <- jalur asli di dalam game
 ```
 
-Mod juga bisa tinggal di subfoldernya sendiri, asal subfolder itu berisi folder `data` — itu namanya pack. Pack dimuat menurut urutan nama, dan kalau dua mod mengganti berkas yang sama, yang menang adalah yang posisinya lebih tinggi di daftar launcher. Tekstur, deck, suara, model, dan level semuanya bisa diganti dengan cara ini, dalam format asli game. Batasnya: 96 MB per berkas, 384 MB total, dan `data/pre/qb.prx` tidak pernah diambil dari Mods — berkas itu milik port-nya sendiri. Perubahan berlaku pada start berikutnya, dan semua yang dimuat pemuat tercatat di `thps4.log`.
+Mod juga bisa tinggal di subfoldernya sendiri — itu namanya pack. Subfolder dihitung sebagai pack kalau isinya folder `data`, folder `Textures`, `skater.ini`, atau `mod.ini` (lihat di bawah). Pack dimuat menurut urutan nama, dan kalau dua mod mengganti berkas yang sama, yang menang adalah yang posisinya lebih tinggi di daftar launcher. Tekstur, deck, suara, model, dan level semuanya bisa diganti dengan cara ini, dalam format asli game. Batasnya: 96 MB per berkas, 384 MB total, berkas kosong dilewati, dan `data/pre/qb.prx` tidak pernah diambil dari Mods — berkas itu milik port-nya sendiri. Perubahan berlaku pada start berikutnya, dan semua yang dimuat (dan dilewati) pemuat tercatat di `thps4.log`.
+
+### Deskripsi pack (mod.ini)
+
+Pack bisa mendeskripsikan dirinya dengan `mod.ini` di folder utamanya:
+
+```ini
+Name = My Deck Pack
+Version = 1.0
+Author = Someone
+Description = Six new decks for the skateshop.
+Image = cover.png
+Url = https://example.com/mypack
+```
+
+Semua barisnya opsional. `Image` menunjuk gambar di dalam pack, dan berkas bernama `cover`, `preview`, `logo`, atau `icon` (.png/.jpg/.webp) juga ketemu dengan sendirinya — launcher menampilkannya di kartu pack tersebut.
 
 ### Pack tekstur
 
-Tekstur juga bisa ditukar sebagai PNG biasa. Di panel dalam game (halaman About), nyalakan **Dump textures as PNG** lalu main: setiap tekstur yang ditampilkan game ditulis ke `THPS4/Textures/Dump/`, dinamai menurut hash gambarnya. Edit yang kamu mau, taruh ke `Mods/Textures/` dengan nama berkas yang sama, lalu start ulang dengan mod menyala. Versimu akan muncul di mana pun tekstur itu dipakai.
+Tekstur juga bisa ditukar sebagai PNG biasa. Di panel dalam game (halaman About), nyalakan **Dump textures as PNG** lalu main: setiap tekstur yang ditampilkan game ditulis ke `THPS4/Textures/Dump/`, dinamai menurut hash gambarnya — misalnya `3f9a….png`. Edit yang kamu mau (ukuran berapa pun boleh; gambar diskalakan ke ukuran asli teksturnya, dan mipmap-nya dibuat ulang), taruh ke `Mods/Textures/` dengan nama berkas yang sama, lalu start ulang dengan mod menyala. Versimu akan muncul di mana pun tekstur itu dipakai — pakaian karakter, deck, gambar level, menu. Hash-nya hanya menutupi gambarnya, jadi gambar yang sama yang dipakai di beberapa tempat akan terganti semuanya sekaligus. Folder `Textures` milik pack ikut dalam urutan prioritas yang sama dengan berkas-berkasnya, di atas folder `Mods/Textures/` yang lepas.
+
+Dua pengecualian: cubemap dan tekstur 3D tidak ditukar dengan cara ini, dan di GPU langka yang punya dukungan tekstur BC/DXT bawaan, tekstur terkompresi mempertahankan aslinya (log akan mengatakannya) — di Mali dan kebanyakan GPU HP semuanya tercakup. Matikan lagi dump-nya setelah tekstur yang kamu butuhkan terkumpul; dump sedikit memakan kecepatan.
 
 ### Pack karakter
 
@@ -128,7 +145,7 @@ Selain nama, semuanya opsional, dan sampai 8 pack bisa dipasang. Pack juga bisa 
 
 ### Musik sendiri
 
-Taruh lagu di folder `Music` di dalam `THPS4/`. Lagu lepas membentuk satu soundtrack; tiap subfolder adalah soundtrack sendiri, dinamai menurut foldernya. Untuk sumber soundtrack bawaan game, lagunya harus berupa berkas **WMA**, dan akan muncul di game lewat **Sound Options → Soundtrack**. Sumber **My Music** di launcher memainkan folder yang sama secara langsung — MP3, M4A/AAC, OGG, Opus, FLAC, dan WAV, tanpa konversi. Batas untuk sumber WMA: 64 MB per lagu, 500 lagu per album, 100 album.
+Taruh lagu di folder `Music` di dalam `THPS4/`. Lagu lepas membentuk satu soundtrack; tiap subfolder adalah soundtrack sendiri, dinamai menurut foldernya. Untuk sumber soundtrack bawaan game, lagunya harus berupa berkas **WMA**, dan akan muncul di game lewat **Sound Options → Soundtrack**. Sumber **My Music** di launcher memainkan folder yang sama secara langsung — MP3, M4A/AAC, OGG, Opus, FLAC, dan WAV, tanpa konversi. Batas untuk sumber WMA: 64 MB per lagu, 500 lagu per album, 100 album. (Lagu bawaan game terkemas di dalam `data/streams/wma/music_wma.wad`, jadi bukan berkas tunggal yang bisa diganti folder Mods.)
 
 ## Versi
 
