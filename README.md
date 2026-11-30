@@ -2,6 +2,12 @@
 
 **English** · [Bahasa Indonesia](README.id.md) · [Español](README.es.md) · [Português](README.pt.md)
 
+> [!IMPORTANT]
+> **This project has moved.** Development and new releases now live at
+> [THPS4-Port-Android](https://github.com/UnknuwProjects/THPS4-Port-Android).
+> This repository is archived: the releases below stay downloadable,
+> including 1.1.0, but nothing new will be published here.
+
 An unofficial Android port of **Tony Hawk's Pro Skater 4** (Xbox), statically
 recompiled to run natively on ARM64 phones.
 
